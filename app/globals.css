@@ -1,0 +1,304 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* اضافه کردن فونت IranSans */
+@font-face {
+  font-family: "IranSans";
+  src: url("/fonts/iransansweb.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Enhanced Neomorphism theme with glassmorphism and special effects */
+/* Light mode: foreground به مشکی، Dark mode: foreground به سفید */
+:root {
+  --background: #dbe9f7;
+  --foreground: #000000;
+  --card: #e3f2fd;
+  --card-foreground: #000000;
+  --popover: #e3f2fd;
+  --popover-foreground: #000000;
+  --primary: #2196f3;
+  --primary-foreground: #ffffff;
+  --secondary: #bbdefb;
+  --secondary-foreground: #000000;
+  --muted: #c5dff8;
+  --muted-foreground: #374151;
+  --accent: #00bcd4;
+  --accent-foreground: #ffffff;
+  --primary-light: #64b5f6;
+  --success: #4caf50;
+  --warning: #ff9800;
+  --destructive: #f44336;
+  --destructive-foreground: #ffffff;
+  --border: #b3d9f2;
+  --input: #b3d9f2;
+  --ring: #2196f3;
+  --chart-1: #2196f3;
+  --chart-2: #00bcd4;
+  --chart-3: #64b5f6;
+  --chart-4: #4caf50;
+  --chart-5: #ff9800;
+  --radius: 1.2rem;
+  --sidebar: #e3f2fd;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #2196f3;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #bbdefb;
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: #b3d9f2;
+  --sidebar-ring: #2196f3;
+
+  /* Softer shadows with better depth */
+  --neo-shadow-light: 8px 8px 16px #afc9e3, -8px -8px 16px #ffffff;
+  --neo-shadow-dark: inset 4px 4px 8px #afc9e3, inset -4px -4px 8px #ffffff;
+  --neo-shadow-hover: 12px 12px 24px #afc9e3, -12px -12px 24px #ffffff;
+  --neo-shadow-sm: 4px 4px 8px #afc9e3, -4px -4px 8px #ffffff;
+}
+
+.dark {
+  --background: #0f1419;
+  --foreground: #ffffff;
+  --card: #1a1f28;
+  --card-foreground: #ffffff;
+  --popover: #1a1f28;
+  --popover-foreground: #ffffff;
+  --primary: #42a5f5;
+  --primary-foreground: #000000;
+  --secondary: #252b36;
+  --secondary-foreground: #ffffff;
+  --muted: #1f252e;
+  --muted-foreground: #9ca3af;
+  --accent: #26c6da;
+  --accent-foreground: #000000;
+  --primary-light: #64b5f6;
+  --success: #66bb6a;
+  --warning: #ffa726;
+  --destructive: #ef5350;
+  --destructive-foreground: #ffffff;
+  --border: #2a3340;
+  --input: #2a3340;
+  --ring: #42a5f5;
+  --chart-1: #42a5f5;
+  --chart-2: #26c6da;
+  --chart-3: #64b5f6;
+  --chart-4: #66bb6a;
+  --chart-5: #ffa726;
+  --sidebar: #1a1f28;
+  --sidebar-foreground: #ffffff;
+  --sidebar-primary: #42a5f5;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #252b36;
+  --sidebar-accent-foreground: #ffffff;
+  --sidebar-border: #2a3340;
+  --sidebar-ring: #42a5f5;
+
+  --neo-shadow-light: 8px 8px 16px #0a0d11, -8px -8px 16px #1e2530;
+  --neo-shadow-dark: inset 4px 4px 8px #0a0d11, inset -4px -4px 8px #1e2530;
+  --neo-shadow-hover: 12px 12px 24px #0a0d11, -12px -12px 24px #1e2530;
+  --neo-shadow-sm: 4px 4px 8px #0a0d11, -4px -4px 8px #1e2530;
+}
+
+@theme inline {
+  --font-sans: "IranSans", "Tahoma", sans-serif;
+  --font-mono: "IranSans", "Courier New", monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-primary-light: var(--primary-light);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 8px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-family: "IranSans", "Tahoma", sans-serif;
+  }
+}
+
+/* Enhanced Neomorphism styles with glassmorphism and special effects */
+@layer utilities {
+  .neo {
+    background: var(--card);
+    box-shadow: var(--neo-shadow-light);
+    border-radius: var(--radius);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .neo:hover {
+    box-shadow: var(--neo-shadow-hover);
+    transform: translateY(-2px);
+  }
+
+  .neo-inset {
+    background: var(--card);
+    box-shadow: var(--neo-shadow-dark);
+    border-radius: var(--radius);
+  }
+
+  .neo-flat {
+    background: var(--card);
+    border-radius: var(--radius);
+  }
+
+  .neo-sm {
+    box-shadow: var(--neo-shadow-sm);
+    border-radius: var(--radius);
+  }
+
+  /* Glassmorphism effect */
+  .glass {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .glass-dark {
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  /* Gradient animations */
+  .gradient-shimmer {
+    background: linear-gradient(90deg, var(--primary) 0%, var(--accent) 50%, var(--primary-light) 100%);
+    background-size: 200% 100%;
+    animation: shimmer 3s ease-in-out infinite;
+  }
+
+  @keyframes shimmer {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+
+  /* Floating animation */
+  .float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  /* Pulse glow effect */
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse-glow {
+    0%,
+    100% {
+      box-shadow: 0 0 20px rgba(33, 150, 243, 0.5);
+    }
+    50% {
+      box-shadow: 0 0 30px rgba(33, 150, 243, 0.8);
+    }
+  }
+
+  /* Scale on hover with smooth transition */
+  .scale-hover {
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .scale-hover:hover {
+    transform: scale(1.05);
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.3s ease-in;
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Progress bar animation */
+  .progress-animate {
+    animation: progress 1.5s ease-out;
+  }
+
+  @keyframes progress {
+    from {
+      width: 0%;
+    }
+  }
+
+  /* Badge styles */
+  .badge-primary {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(33, 150, 243, 0.3);
+  }
+
+  .badge-accent {
+    background: linear-gradient(135deg, var(--accent) 0%, #26e7da 100%);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 2rem;
+    font-weight: 600;
+    box-shadow: 0 4px 12px rgba(0, 188, 212, 0.3);
+  }
+}

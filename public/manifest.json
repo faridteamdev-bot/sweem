@@ -1,0 +1,27 @@
+{
+  "name": "Sweem | سوییم - پلتفرم جامع شنای ایران",
+  "short_name": "Sweem",
+  "description": "پلتفرم جامع مدیریت شناگران، فروشگاه تجهیزات و اخبار ورزشی",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#e5e7eb",
+  "theme_color": "#3b82f6",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["sports", "health"],
+  "dir": "rtl",
+  "lang": "fa"
+}
